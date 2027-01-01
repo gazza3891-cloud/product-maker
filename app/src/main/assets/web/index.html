@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Product Maker</title>
+<style>
+  :root { --bg:#070b14; --card:#101828; --cyan:#00f0ff; --pink:#ff2e97; --text:#e2e8f0; --muted:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at top,#131f3a,var(--bg)); color:var(--text); font-family:system-ui,-apple-system,sans-serif; padding:24px; }
+  .card { width:100%; max-width:420px; background:var(--card); border:1px solid rgba(0,240,255,.35); border-radius:18px; padding:24px; box-shadow:0 0 28px rgba(0,240,255,.18); text-align:center; }
+  h1 { margin:0 0 8px; color:var(--cyan); font-size:26px; text-shadow:0 0 12px rgba(0,240,255,.45); }
+  p { margin:0 0 18px; color:var(--muted); line-height:1.5; }
+  button { background:linear-gradient(135deg,var(--cyan),var(--pink)); color:#060911; border:0; border-radius:12px; padding:12px 20px; font-weight:700; font-size:15px; cursor:pointer; }
+  #out { margin-top:14px; color:#7dd3fc; font-family:monospace; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Product Maker</h1>
+    <p>Product Maker - AI digital product generator and listing creator for Gumroad and Etsy</p>
+    <button onclick="document.getElementById('out').textContent='Nova tap #' + (++window.n)">Tap Me</button>
+    <div id="out">Ready</div>
+  </div>
+  <script>window.n = 0;</script>
+</body>
+</html>
