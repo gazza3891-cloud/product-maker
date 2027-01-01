@@ -5,30 +5,90 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Product Maker</title>
     <style>
-        :root { --bg: #0a0a0a; --cyan: #00f2ff; --pink: #ff007a; --green: #00ff9d; }
-        body { background: var(--bg); color: white; font-family: 'Courier New', monospace; margin: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-        header { padding: 20px; border-bottom: 1px solid var(--cyan); text-align: center; color: var(--cyan); text-shadow: 0 0 10px var(--cyan); }
-        .card { background: #1a1a1a; border: 1px solid #333; border-radius: 15px; padding: 15px; margin: 10px; box-shadow: 0 0 10px rgba(0,242,255,0.1); }
-        .tab-bar { position: fixed; bottom: 0; width: 100%; display: flex; justify-content: space-around; background: #000; padding: 15px 0; border-top: 1px solid #333; padding-bottom: env(safe-area-inset-bottom); }
-        input, textarea, select { width: 100%; background: #000; border: 1px solid var(--cyan); color: white; padding: 10px; border-radius: 5px; margin: 10px 0; }
-        button { background: transparent; border: 1px solid var(--pink); color: var(--pink); padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        :root { --bg: #0a0a0a; --neon-cyan: #00f2ff; --neon-pink: #ff00ff; --neon-green: #39ff14; --card: #1a1a1a; }
+        body { background: var(--bg); color: white; font-family: 'Courier New', monospace; margin: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); height: 100vh; display: flex; flex-direction: column; }
+        header { padding: 20px; text-align: center; border-bottom: 1px solid var(--neon-cyan); color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+        .tab-content { flex: 1; overflow-y: auto; padding: 20px; display: none; }
+        .active { display: block; }
+        .card { background: var(--card); border: 1px solid #333; border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
+        input, select, textarea { width: 100%; background: #000; border: 1px solid var(--neon-pink); color: white; padding: 10px; margin: 10px 0; border-radius: 5px; box-sizing: border-box; }
+        button { background: transparent; border: 1px solid var(--neon-green); color: var(--neon-green); padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; }
+        nav { display: flex; justify-content: space-around; padding: 15px; border-top: 1px solid #333; background: var(--bg); }
+        .tab-btn { color: #888; cursor: pointer; }
+        .tab-btn.active { color: var(--neon-cyan); }
     </style>
 </head>
 <body>
     <header>PRODUCT MAKER</header>
-    <div id="app">
-        <div class="card">
-            <h3>Create New Product</h3>
-            <input type="text" placeholder="What's it about?">
-            <button onclick="alert('Generating...')">Generate</button>
-        </div>
+    <div id="create" class="tab-content active">
+        <input type="text" id="topic" placeholder="Topic (e.g. Etsy Sellers)">
+        <input type="text" id="audience" placeholder="Audience">
+        <button onclick="generate()">GENERATE PROMPTS</button>
+        <div id="result"></div>
     </div>
-    <div class="tab-bar">
-        <span>Create</span>
-        <span>Library</span>
-        <span>Settings</span>
+    <div id="library" class="tab-content"></div>
+    <div id="settings" class="tab-content">
+        <input type="password" id="apiKey" placeholder="Gemini API Key">
+        <input type="text" id="model" value="gemini-1.5-flash">
+        <button onclick="saveSettings()">SAVE SETTINGS</button>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <nav>
+        <div class="tab-btn active" onclick="showTab('create')">CREATE</div>
+        <div class="tab-btn" onclick="showTab('library')">LIBRARY</div>
+        <div class="tab-btn" onclick="showTab('settings')">SETTINGS</div>
+    </nav>
+    <script>
+        function showTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active');
+            if(id === 'library') loadLibrary();
+        }
+        function saveSettings() {
+            localStorage.setItem('apiKey', document.getElementById('apiKey').value);
+            localStorage.setItem('model', document.getElementById('model').value);
+            alert('Settings Saved');
+        }
+        async function generate() {
+            const key = localStorage.getItem('apiKey');
+            if(!key) return alert('Set API Key first!');
+            const topic = document.getElementById('topic').value;
+            const audience = document.getElementById('audience').value;
+            const resDiv = document.getElementById('result');
+            resDiv.innerHTML = 'Generating...';
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${localStorage.getItem('model')}:generateContent?key=${key}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({contents: [{parts: [{text: `Create 30 high-quality prompts for ${topic} for ${audience}. Include a title, short description, and listing text.`}]}]})
+                });
+                const data = await response.json();
+                const text = data.candidates[0].content.parts[0].text;
+                resDiv.innerHTML = `<div class="card">${text}</div><button onclick="saveToLib('${text.replace(/'/g, "\\'")}')">SAVE TO LIBRARY</button>`;
+            } catch(e) { resDiv.innerHTML = 'Error: ' + e.message; }
+        }
+        function saveToLib(content) {
+            const lib = JSON.parse(localStorage.getItem('lib') || '[]');
+            lib.push({title: 'Prompt Pack', content, date: new Date().toLocaleDateString()});
+            localStorage.setItem('lib', JSON.stringify(lib));
+            alert('Saved!');
+        }
+        function loadLibrary() {
+            const lib = JSON.parse(localStorage.getItem('lib') || '[]');
+            const libDiv = document.getElementById('library');
+            libDiv.innerHTML = lib.map((item, i) => `<div class="card"><h3>${item.title}</h3><p>${item.date}</p><button onclick="deleteItem(${i})">DELETE</button></div>`).join('');
+        }
+        function deleteItem(i) {
+            let lib = JSON.parse(localStorage.getItem('lib'));
+            lib.splice(i, 1);
+            localStorage.setItem('lib', JSON.stringify(lib));
+            loadLibrary();
+        }
+        window.onload = () => {
+            document.getElementById('apiKey').value = localStorage.getItem('apiKey') || '';
+            document.getElementById('model').value = localStorage.getItem('model') || 'gemini-1.5-flash';
+        }
+    </script>
 </body>
 </html>
