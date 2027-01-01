@@ -20,10 +20,22 @@
         .tab-btn { color: #666; cursor: pointer; font-size: 13px; font-weight: bold; }
         .tab-btn.active { color: var(--neon-cyan); }
         .result-box { white-space: pre-wrap; font-size: 13px; background: #050505; padding: 10px; border: 1px solid #222; border-radius: 6px; margin: 10px 0; }
+        #modalOverlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 1000; display: none; flex-direction: column; padding: 20px; padding-top: env(safe-area-inset-top); }
+        #modalContent { flex: 1; overflow-y: auto; background: var(--card); border: 1px solid var(--neon-cyan); border-radius: 12px; padding: 20px; margin-bottom: 20px; white-space: pre-wrap; font-size: 14px; }
+        .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     </style>
 </head>
 <body>
     <header>PRODUCT MAKER</header>
+    <div id="modalOverlay">
+        <div id="modalContent"></div>
+        <div class="modal-btns">
+            <button class="btn-secondary" onclick="copyModalText()">COPY</button>
+            <button class="btn-secondary" onclick="exportModalPDF()">PDF</button>
+            <button class="btn-danger" onclick="deleteModalItem()">DELETE</button>
+            <button onclick="closeModal()">CLOSE</button>
+        </div>
+    </div>
     <div id="create" class="tab-content active">
         <div class="card">
             <h3 style="margin-top:0; color:var(--neon-pink);">NEW PROMPT PACK</h3>
