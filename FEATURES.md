@@ -1,0 +1,10 @@
+- [x] Neon style UI with safe-area padding
+- [x] Settings: Gemini API Key and Model (default: gemini-3.5-flash-lite)
+- [x] Create: Generate 30 numbered prompts for a topic/audience
+- [x] Strict prompt rules: Exactly 30 prompts, no earnings/sales claims, no fake reviews
+- [x] Copy result to clipboard
+- [x] Save result to Library
+- [x] Library: List saved products
+- [x] Library Item Popup: View full text, Copy, Delete, Export PDF
+- [x] Export PDF: Multi-page PDF with cover page, text wrapping, page breaks, and page numbers
+- [x] Save PDF to Downloads folder via NovaNative bridge
