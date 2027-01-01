@@ -1,27 +1,34 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Product Maker</title>
-<style>
-  :root { --bg:#070b14; --card:#101828; --cyan:#00f0ff; --pink:#ff2e97; --text:#e2e8f0; --muted:#94a3b8; }
-  * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at top,#131f3a,var(--bg)); color:var(--text); font-family:system-ui,-apple-system,sans-serif; padding:24px; }
-  .card { width:100%; max-width:420px; background:var(--card); border:1px solid rgba(0,240,255,.35); border-radius:18px; padding:24px; box-shadow:0 0 28px rgba(0,240,255,.18); text-align:center; }
-  h1 { margin:0 0 8px; color:var(--cyan); font-size:26px; text-shadow:0 0 12px rgba(0,240,255,.45); }
-  p { margin:0 0 18px; color:var(--muted); line-height:1.5; }
-  button { background:linear-gradient(135deg,var(--cyan),var(--pink)); color:#060911; border:0; border-radius:12px; padding:12px 20px; font-weight:700; font-size:15px; cursor:pointer; }
-  #out { margin-top:14px; color:#7dd3fc; font-family:monospace; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Product Maker</title>
+    <style>
+        :root { --bg: #0a0a0a; --cyan: #00f2ff; --pink: #ff007a; --green: #00ff9d; }
+        body { background: var(--bg); color: white; font-family: 'Courier New', monospace; margin: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+        header { padding: 20px; border-bottom: 1px solid var(--cyan); text-align: center; color: var(--cyan); text-shadow: 0 0 10px var(--cyan); }
+        .card { background: #1a1a1a; border: 1px solid #333; border-radius: 15px; padding: 15px; margin: 10px; box-shadow: 0 0 10px rgba(0,242,255,0.1); }
+        .tab-bar { position: fixed; bottom: 0; width: 100%; display: flex; justify-content: space-around; background: #000; padding: 15px 0; border-top: 1px solid #333; padding-bottom: env(safe-area-inset-bottom); }
+        input, textarea, select { width: 100%; background: #000; border: 1px solid var(--cyan); color: white; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        button { background: transparent; border: 1px solid var(--pink); color: var(--pink); padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Product Maker</h1>
-    <p>Product Maker - AI digital product generator and listing creator for Gumroad and Etsy</p>
-    <button onclick="document.getElementById('out').textContent='Nova tap #' + (++window.n)">Tap Me</button>
-    <div id="out">Ready</div>
-  </div>
-  <script>window.n = 0;</script>
+    <header>PRODUCT MAKER</header>
+    <div id="app">
+        <div class="card">
+            <h3>Create New Product</h3>
+            <input type="text" placeholder="What's it about?">
+            <button onclick="alert('Generating...')">Generate</button>
+        </div>
+    </div>
+    <div class="tab-bar">
+        <span>Create</span>
+        <span>Library</span>
+        <span>Settings</span>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </body>
 </html>
